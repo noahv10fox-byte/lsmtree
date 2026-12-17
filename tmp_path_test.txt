@@ -1,1 +1,0 @@
-/tmp/lsmtree_commit2.json
