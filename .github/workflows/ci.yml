@@ -1,13 +1,19 @@
 name: CI
+
 on:
   push:
     branches: [main]
     tags: ['v*']
   pull_request:
+
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: make
-      - run: ./test_lsm
+      - name: Build and run unit + integration tests
+        run: make test
+      - name: Sanitizers and fuzzing
+        run: make clean && make ASAN=1 test fuzz
+      - name: Benchmark smoke run
+        run: make bench

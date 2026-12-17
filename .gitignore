@@ -1,2 +1,8 @@
+build/
+build-asan/
 lsmtree
 test_lsm
+test_lsmtree
+test_fuzz
+*.o
+*.a
